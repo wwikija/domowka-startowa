@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Publiczny Startowa | Największa Domówka w Kraju</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Syne dla wyrazistych nagłówków -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome dla ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#070510',
+                        cardBg: '#110d24',
+                        neonPink: '#ff007f',
+                        neonCyan: '#00f3ff',
+                        neonPurple: '#9d00ff',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dodatkowe efekty neonowe i szklane (glassmorphism) */
+        body {
+            background-color: #070510;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.8), 0 0 25px rgba(255, 0, 127, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 25px rgba(0, 243, 255, 0.5);
+        }
+        .neon-border-gradient {
+            position: relative;
+            background: #110d24;
+            border-radius: 1.25rem;
+        }
+        .neon-border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 1.35rem;
+            background: linear-gradient(45deg, #ff007f, #9d00ff, #00f3ff);
+            z-index: -1;
+            opacity: 0.75;
+            transition: opacity 0.3s ease;
+        }
+        .neon-border-gradient:hover::before {
+            opacity: 1;
+        }
+        .glass-card {
+            background: rgba(17, 13, 36, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Dekoracyjne poświaty w tle -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-neonPurple/30 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-neonPink/25 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed top-[40%] left-[60%] w-72 h-72 bg-neonCyan/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Nawigacja -->
+    <header class="sticky top-0 z-50 glass-card border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 font-display font-extrabold text-xl tracking-wider uppercase">
+                <span class="w-3 h-3 rounded-full bg-neonPink animate-ping"></span>
+                <span class="bg-gradient-to-r from-neonPink via-purple-400 to-neonCyan bg-clip-text text-transparent">
+                    STARTOWA VIP
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#atrakcje" class="hover:text-neonCyan transition-colors">Dlaczego warto?</a>
+                <a href="#szczegoly" class="hover:text-neonPink transition-colors">Szczegóły & Lokalizacja</a>
+                <a href="#rsvp" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-neonPink to-neonPurple text-white font-bold shadow-[0_0_15px_rgba(255,0,127,0.5)] hover:scale-105 transition-transform">
+                    Wbijam na imprezę!
+                </a>
+            </nav>
+            <!-- Mobilny przycisk -->
+            <a href="#rsvp" class="md:hidden px-4 py-2 rounded-full bg-neonPink text-white text-xs font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(255,0,127,0.6)]">
+                RSVP
+            </a>
+        </div>
+    </header>
+
+    <!-- Sekcja HERO -->
+    <section class="relative z-10 pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 text-center max-w-5xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-neonCyan/40 text-neonCyan text-xs sm:text-sm font-semibold uppercase tracking-widest mb-6 animate-pulse-slow">
+            <i class="fa-solid fa-fire text-neonPink"></i>
+            <span>Oficjalne zaproszenie • Wstęp tylko dla wybranych</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl leading-tight tracking-tight mb-6">
+            Zaproszenie na Domówkę:<br>
+            <span class="bg-gradient-to-r from-neonPink via-fuchsia-400 to-neonCyan bg-clip-text text-transparent drop-shadow-lg">
+                Dom Publiczny Startowa
+            </span>
+        </h1>
+
+        <p class="text-gray-300 text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto font-light leading-relaxed mb-10">
+            Szykuj się na <strong class="text-white font-semibold">niezapomniane wrażenia</strong> i absolutny rekord decybeli. 
+            Przejmujemy ulicę Startową i robimy <strong class="text-neonCyan font-semibold">największą imprezę w kraju</strong>, o której sąsiedzi będą opowiadać wnukom!
+        </p>
+
+        <!-- Licznik odliczający czas do startu -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-4 font-semibold">Do otwarcia bram raju pozostało:</p>
+            <div class="grid grid-cols-4 gap-3 sm:gap-5" id="countdown">
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-neonPink/30">
+                    <span id="days" class="block font-display text-2xl sm:text-5xl font-extrabold text-white neon-text-pink">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 block">Dni</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-neonPurple/30">
+                    <span id="hours" class="block font-display text-2xl sm:text-5xl font-extrabold text-white">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 block">Godzin</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-neonCyan/30">
+                    <span id="minutes" class="block font-display text-2xl sm:text-5xl font-extrabold text-white neon-text-cyan">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 block">Minut</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-neonPink/30">
+                    <span id="seconds" class="block font-display text-2xl sm:text-5xl font-extrabold text-neonPink">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1 block">Sekund</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Przyciski CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-neonPink via-neonPurple to-neonCyan text-white font-extrabold text-lg tracking-wide shadow-[0_0_30px_rgba(255,0,127,0.5)] hover:shadow-[0_0_45px_rgba(0,243,255,0.7)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-champagne-glasses"></i>
+                <span>Wbijam na imprezę!</span>
+            </a>
+            <a href="#szczegoly" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-gray-200 font-semibold text-lg hover:bg-white/10 hover:text-white transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-dot text-neonCyan"></i>
+                <span>Sprawdź adres</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sekcja Atrakcji -->
+    <section id="atrakcje" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="text-neonPink font-bold uppercase tracking-widest text-xs sm:text-sm">Zero nudy, 100% ognia</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Dlaczego nie może Cię zabraknąć?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Karta 1 -->
+            <div class="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-transform duration-300 border-t border-neonPink/40">
+                <div class="w-14 h-14 rounded-2xl bg-neonPink/20 text-neonPink flex items-center justify-center text-2xl mb-6 shadow-[0_0_20px_rgba(255,0,127,0.3)]">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl mb-3 text-white">Największa Domówka w Kraju</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Skala wydarzenia przekracza standardy zwykłych mieszkań. Pełna kontrola parkietu, światła klubowe i energia, której nie pomieści żaden lokal w mieście.
+                </p>
+            </div>
+
+            <!-- Karta 2 -->
+            <div class="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-transform duration-300 border-t border-neonCyan/40">
+                <div class="w-14 h-14 rounded-2xl bg-neonCyan/20 text-neonCyan flex items-center justify-center text-2xl mb-6 shadow-[0_0_20px_rgba(0,243,255,0.3)]">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl mb-3 text-white">Niezapomniane Wrażenia</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Od momentu przekroczenia progu przy ul. Startowej wchodzisz w inną strefę czasową. Epickie historie, spontaniczne toasty i zdjęcia, których nie wrzucisz na LinkedIna.
+                </p>
+            </div>
+
+            <!-- Karta 3 -->
+            <div class="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-transform duration-300 border-t border-neonPurple/40">
+                <div class="w-14 h-14 rounded-2xl bg-neonPurple/20 text-purple-400 flex items-center justify-center text-2xl mb-6 shadow-[0_0_20px_rgba(157,0,255,0.3)]">
+                    <i class="fa-solid fa-volume-high"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl mb-3 text-white">Nagłośnienie & Selekcja</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Bas masujący żebra i playlista bez słabych momentów – od klubowych bangerów, przez polski rap, aż po klasyki, które każdy wyśpiewa o 3:00 nad ranem.
+                </p>
+            </div>
+
+            <!-- Karta 4 -->
+            <div class="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-transform duration-300 border-t border-neonPink/40">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neonPink/20 to-neonCyan/20 text-white flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-martini-glass-citrus"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl mb-3 text-white">Strefa Barowa & Chill</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Autorskie drinki w strefie głównej oraz bezpieczna przystań na balkonie/w kuchni na głębokie rozmowy o sensie życia i planowanie kolejnych melanży.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Szczegóły Wydarzenia -->
+    <section id="szczegoly" class="relative z-10 py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="neon-border-gradient p-8 sm:p-12 shadow-2xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4 border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-neonCyan text-xs font-bold uppercase tracking-widest">Niezbędnik Imprezowicza</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Szczegóły Operacji „Startowa”</h2>
+                </div>
+                <span class="px-4 py-2 rounded-xl bg-neonPink/20 border border-neonPink/50 text-neonPink font-bold text-sm">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>Obecność obowiązkowa
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <!-- Kiedy -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-neonPink text-xl shrink-0">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-400 text-xs uppercase tracking-wider font-semibold">Kiedy startujemy?</h4>
+                        <p id="event-date-display" class="text-white font-bold text-lg mt-0.5">Poniedziałek, 21.12.2026 | Start: 12:00</p>
+                        <p class="text-gray-400 text-sm mt-1">Gramy od południa do ostatniego zawodnika na parkiecie!</p>
+                    </div>
+                </div>
+
+                <!-- Gdzie -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-neonCyan text-xl shrink-0">
+                        <i class="fa-solid fa-map-pin"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-400 text-xs uppercase tracking-wider font-semibold">Gdzie się bawimy?</h4>
+                        <p class="text-white font-bold text-lg mt-0.5">Dom Publiczny Startowa (ul. Startowa)</p>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <span class="text-gray-400 text-sm">Dokładny numer mieszkania po potwierdzeniu</span>
+                            <button onclick="copyAddress()" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-neonCyan hover:text-darkBg font-semibold transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i>Kopiuj adres
+                            </button>
+                        </div>
+                        <p id="copy-toast" class="text-neonCyan text-xs mt-1 hidden font-medium">Skopiowano: ul. Startowa – Dom Publiczny Startowa!</p>
+                    </div>
+                </div>
+
+                <!-- Dress Code -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 text-xl shrink-0">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-400 text-xs uppercase tracking-wider font-semibold">Dress Code</h4>
+                        <p class="text-white font-bold text-lg mt-0.5">Neon / Clubbing / Luz z klasą</p>
+                        <p class="text-gray-400 text-sm mt-1">Ubierz się tak, żeby błyszczeć w świetle UV i wygodnie tańczyć do rana.</p>
+                    </div>
+                </div>
+
+                <!-- Co zabrać -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-neonPink text-xl shrink-0">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-400 text-xs uppercase tracking-wider font-semibold">Co zabrać na wejście?</h4>
+                        <p class="text-white font-bold text-lg mt-0.5">Ulubiony alkohol + dobry humor</p>
+                        <p class="text-gray-400 text-sm mt-1">Lód, zapojki, przekąski i startowy zapas procentów zapewniamy na miejscu!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Formularz RSVP -->
+    <section id="rsvp" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-neonCyan font-bold uppercase tracking-widest text-xs sm:text-sm">Lista Gości VIP</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">Potwierdź swoją obecność</h2>
+            <p class="text-gray-400 mt-3 text-sm sm:text-base">Wpisz się na listę, żebyśmy wiedzieli ile lodu i kubeczków przygotować!</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/15 shadow-2xl">
+            <!-- Formularz -->
+            <form id="rsvp-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Imię / Ksywa -->
+                    <div>
+                        <label for="guest-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                            Twoje Imię lub Ksywa *
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="np. Król Parkietu / Ania"
+                            class="w-full px-4 py-3.5 rounded-xl bg-darkBg/80 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition-all">
+                    </div>
+
+                    <!-- Liczba osób -->
+                    <div>
+                        <label for="guest-count" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                            W ile osób wbijasz?
+                        </label>
+                        <select id="guest-count"
+                            class="w-full px-4 py-3.5 rounded-xl bg-darkBg/80 border border-white/15 text-white focus:outline-none focus:border-neonCyan focus:ring-1 focus:ring-neonCyan transition-all">
+                            <option value="1">Wbijam solo (1 osoba)</option>
+                            <option value="2">Ja + osoba towarzysząca (2 osoby)</option>
+                            <option value="3">Mała ekipa (3 osoby)</option>
+                            <option value="4">Cały skład (4+ osoby)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Wybór drinka / klimatu -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-3">
+                        Twój wybór w strefie barowo-muzycznej:
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="vibe" value="Klasyczne Whisky / Rum" class="peer sr-only" checked>
+                            <div class="p-3 rounded-xl bg-darkBg/70 border border-white/10 text-center peer-checked:border-neonPink peer-checked:bg-neonPink/15 transition-all">
+                                <span class="text-xl block mb-1">🥃</span>
+                                <span class="text-xs font-semibold text-gray-200">Whisky / Rum</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="vibe" value="Kolorowe Drinki & Gin" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg/70 border border-white/10 text-center peer-checked:border-neonCyan peer-checked:bg-neonCyan/15 transition-all">
+                                <span class="text-xl block mb-1">🍹</span>
+                                <span class="text-xs font-semibold text-gray-200">Drinki & Gin</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="vibe" value="Zimne Piwko / Shoty" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg/70 border border-white/10 text-center peer-checked:border-neonPurple peer-checked:bg-neonPurple/15 transition-all">
+                                <span class="text-xl block mb-1">🍻</span>
+                                <span class="text-xs font-semibold text-gray-200">Piwko / Shoty</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="vibe" value="Wersja 0% / Kierowca" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg/70 border border-white/10 text-center peer-checked:border-emerald-400 peer-checked:bg-emerald-400/15 transition-all">
+                                <span class="text-xl block mb-1">⚡</span>
+                                <span class="text-xs font-semibold text-gray-200">Wersja 0%</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Piosenka na playlistę -->
+                <div>
+                    <label for="song-request" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                        Nuta, bez której nie wyjdziesz z parkietu (opcjonalnie)
+                    </label>
+                    <input type="text" id="song-request" placeholder="np. Pitbull - Give Me Everything / Taco Hemingway"
+                        class="w-full px-4 py-3.5 rounded-xl bg-darkBg/80 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-neonCyan focus:ring-1 focus:ring-neonCyan transition-all">
+                </div>
+
+                <!-- Przycisk wyślij -->
+                <button type="submit"
+                    class="w-full py-4 rounded-2xl bg-gradient-to-r from-neonPink via-neonPurple to-neonCyan text-white font-extrabold text-lg uppercase tracking-wider shadow-[0_0_25px_rgba(255,0,127,0.45)] hover:shadow-[0_0_40px_rgba(0,243,255,0.65)] hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer">
+                    Potwierdzam obecność – Do zobaczenia!
+                </button>
+            </form>
+
+            <!-- Dynamiczny komunikat po wysłaniu (ukryty domyślnie) -->
+            <div id="rsvp-success" class="hidden text-center py-6 space-y-5">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonPink to-neonCyan mx-auto flex items-center justify-center text-4xl text-white shadow-[0_0_30px_rgba(0,243,255,0.6)] animate-bounce">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                    Jesteś na liście VIP, <span id="confirmed-name" class="text-neonCyan">Imprezowiczu</span>!
+                </h3>
+                <p id="confirmed-details" class="text-gray-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed"></p>
+                
+                <div class="p-4 rounded-2xl bg-white/5 border border-neonPink/30 max-w-md mx-auto">
+                    <p class="text-xs uppercase tracking-widest text-neonPink font-bold mb-1">Hasło na bramce:</p>
+                    <p class="font-display font-extrabold text-xl tracking-widest text-white">„STARTOWA PŁONIE 2026”</p>
+                </div>
+
+                <button onclick="resetForm()" class="text-xs text-gray-400 hover:text-white underline pt-2">
+                    Edytuj zgłoszenie lub dodaj kolejną osobę
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="relative z-10 border-t border-white/10 py-10 px-4 text-center text-gray-500 text-sm">
+        <p class="font-display font-bold text-gray-300 tracking-wider uppercase mb-2">Dom Publiczny Startowa</p>
+        <p>Największa domówka w kraju • ul. Startowa • Gwarancja niezapomnianych wspomnień</p>
+    </footer>
+
+    <!-- Logika JavaScript: Licznik czasu, kopiowanie adresu i obsługa RSVP -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Dokładna data imprezy: Poniedziałek, 21 grudnia 2026, godz. 12:00:00 czasu lokalnego
+            // Miesiąc 11 oznacza grudzień (indeksowanie od 0)
+            const targetTimestamp = new Date(2026, 11, 21, 12, 0, 0).getTime();
+
+            // Wyświetlenie sformatowanej daty w sekcji szczegółów
+            const dateDisplayEl = document.getElementById('event-date-display');
+            if (dateDisplayEl) {
+                dateDisplayEl.textContent = 'Poniedziałek, 21.12.2026 | Start: 12:00';
+            }
+
+            // Elementy licznika
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetTimestamp - now;
+
+                if (diff <= 0) {
+                    if (daysEl) daysEl.textContent = '00';
+                    if (hoursEl) hoursEl.textContent = '00';
+                    if (minutesEl) minutesEl.textContent = '00';
+                    if (secondsEl) secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            // Natychmiastowe uruchomienie po załadowaniu DOM i odświeżanie co sekundę
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. Obsługa formularza RSVP
+            const rsvpForm = document.getElementById('rsvp-form');
+            const rsvpSuccess = document.getElementById('rsvp-success');
+
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const nameInput = document.getElementById('guest-name').value.trim();
+                    const countSelect = document.getElementById('guest-count');
+                    const countText = countSelect.options[countSelect.selectedIndex].text;
+                    const vibeRadio = document.querySelector('input[name="vibe"]:checked');
+                    const vibeValue = vibeRadio ? vibeRadio.value : 'Klasyczne Whisky / Rum';
+                    const songInput = document.getElementById('song-request').value.trim();
+
+                    document.getElementById('confirmed-name').textContent = nameInput || 'Imprezowiczu';
+
+                    let detailsMsg = `Zarezerwowano wejście (${countText}). Preferowany zestaw: ${vibeValue}.`;
+                    if (songInput) {
+                        detailsMsg += ` Twoja nuta („${songInput}”) trafiła na oficjalną playlistę DJ-a!`;
+                    }
+                    document.getElementById('confirmed-details').textContent = detailsMsg;
+
+                    rsvpForm.classList.add('hidden');
+                    rsvpSuccess.classList.remove('hidden');
+                });
+            }
+        });
+
+        // 3. Funkcja kopiowania adresu do schowka
+        function copyAddress() {
+            const addressText = 'ul. Startowa – Dom Publiczny Startowa';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    setTimeout(() => {
+                        toast.classList.add('hidden');
+                    }, 3500);
+                }
+            } catch (err) {
+                console.error('Nie udało się skopiować adresu:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 4. Resetowanie formularza RSVP
+        function resetForm() {
+            const rsvpForm = document.getElementById('rsvp-form');
+            const rsvpSuccess = document.getElementById('rsvp-success');
+            if (rsvpForm && rsvpSuccess) {
+                rsvpForm.reset();
+                rsvpSuccess.classList.add('hidden');
+                rsvpForm.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
